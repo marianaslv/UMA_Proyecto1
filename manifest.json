@@ -1,0 +1,11 @@
+# Instale o rsconnect caso ainda não tenha
+if (!requireNamespace("rsconnect", quietly = TRUE)) {
+  install.packages("rsconnect")
+}
+
+# Gera o manifest.json mapeando app.R e cdss_artifacts.rds
+rsconnect::writeManifest(
+  appDir = ".",
+  appPrimaryDoc = "app.R",
+  appFiles = c("app.R", "cdss_artifacts.rds")
+)
